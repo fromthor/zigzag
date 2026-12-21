@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Zigzag",
+    "slug": "zigzag",
+    "scheme": "zigzag",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fromthor.zigzag"
+    },
+    "android": {
+      "package": "com.fromthor.zigzag",
+      "adaptiveIcon": {
+        "backgroundColor": "#E8EEF0",
+        "foregroundImage": "./assets/android-icon-foreground-zigzag.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-sharing",
+        {
+          "ios": {
+            "enabled": true,
+            "activationRule": {
+              "supportsImageWithMaxCount": 1
+            }
+          },
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "image/*"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Zigzag needs access to your photos so you can pick one to format.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-font",
+      "expo-router"
+    ],
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "expo-sharing-extension",
+                  "bundleIdentifier": "com.fromthor.zigzag.expo-sharing-extension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.fromthor.zigzag"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "f0cf2689-59b6-4e1c-97da-47d2cae8b523"
+      }
+    }
+  }
+}
