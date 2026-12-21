@@ -1,15 +1,31 @@
-### Links
+<br>
+<br>
+<br>
+<br>
 
-[Instagram](https://instagram.com/hejathor)
+<div align="center">
 
-[Twitter](https://twitter.com/hejathor)
+<img src="images/icon.png" width="152" />
+<br>
+<strong><em>Zigzag</em></strong>
 
-[GitHub](https://github.com/fromthor)
+<br>
+<br>
+<br>
+<br>
 
-[Apple App Store]()
+<p>Effortlessly beautiful photos <em>Zigzag</em>'d to social media.</p>
 
-[Google Play Store]()
+<br>
+<br>
 
-### Projects
+<a href="#"><strong>Download on the App Store</strong></a>
 
-[Closer.gay - Gay Social Network](https://closer.gay)
+<a href="#"><strong>Download on the Play Store</strong></a>
+
+</div>
+
+<br>
+<br>
+<br>
+<br>
