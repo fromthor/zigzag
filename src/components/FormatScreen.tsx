@@ -76,7 +76,7 @@ export function FormatScreen({ platformId }: { platformId: PlatformId }) {
   const renderCanvas = (width: number) =>
     photo && layout ? (
       <View style={{ width, height: (width * layout.canvasHeight) / layout.canvasWidth }}>
-        <FormattedImage photo={photo} layout={layout} width={width} />
+        <FormattedImage photo={{ ...photo, uri: photo.previewUri ?? photo.uri }} layout={layout} width={width} />
         {!analysis && (
           <View style={[StyleSheet.absoluteFill, styles.analyzing]}>
             <ActivityIndicator color="#fff" />
@@ -107,7 +107,7 @@ export function FormatScreen({ platformId }: { platformId: PlatformId }) {
         />
       </Stack.Toolbar>
 
-      <View style={[styles.stageArea, photo && styles.stageAreaClear]}>
+      <View style={styles.stageArea}>
       <View style={styles.stage} onLayout={(e) => onStageLayout(e.nativeEvent.layout.width, e.nativeEvent.layout.height)}>
         {stage.width > 0 && (
           <PhoneFrame maxWidth={stage.width - FRAME_MARGIN} maxHeight={stage.height} {...screen}>
@@ -121,7 +121,6 @@ export function FormatScreen({ platformId }: { platformId: PlatformId }) {
         labels={platform.formats.map((f) => f.short)}
         selected={formatIndex}
         color={platform.color}
-        clear={!!photo}
         onSelect={setFormatIndex}
       />
 
@@ -152,17 +151,15 @@ function StyleBar({
   labels,
   selected,
   color,
-  clear,
   onSelect,
 }: {
   labels: string[];
   selected: number;
   color: string;
-  clear?: boolean;
   onSelect: (i: number) => void;
 }) {
   return (
-    <View style={[styles.styleBar, clear && styles.styleBarClear]} accessibilityRole="tablist">
+    <View style={styles.styleBar} accessibilityRole="tablist">
       {labels.map((label, i) => {
         const active = i === selected;
         return (
@@ -189,19 +186,18 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#c4c6cc',
   },
-  stageArea: { flex: 1, backgroundColor: '#d9dbe0' },
-  // With a photo, the blurred photo behind shows through these tints.
-  stageAreaClear: { backgroundColor: 'rgba(217,219,224,0.6)' },
+  // See-through tints over the app's gradient background.
+  stageArea: { flex: 1, backgroundColor: 'rgba(217,219,224,0.6)' },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center', marginVertical: 36 },
   styleBar: {
     flexDirection: 'row',
     justifyContent: 'center',
     paddingVertical: 4,
-    backgroundColor: '#eceef2',
+    // Clearly more see-through than the header and tab bar (95%), but still easy to read on.
+    backgroundColor: 'rgba(236,238,242,0.85)',
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#c4c6cc',
   },
-  styleBarClear: { backgroundColor: 'rgba(236,238,242,0.7)' },
   styleItem: { paddingHorizontal: 14, height: 40, justifyContent: 'center', alignItems: 'center' },
   styleText: { fontSize: 13, fontWeight: '500', letterSpacing: 1.2, color: '#000' },
   analyzing: { alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.15)' },

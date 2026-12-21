@@ -2,17 +2,20 @@ import { Image, StyleSheet } from 'react-native';
 import { usePhoto } from '../PhotoContext';
 
 /**
- * A heavily blurred copy of the chosen photo, filling the screen behind the gray area,
- * style bar and tab bar. Their see-through tints then pick up a hint of the photo's colours.
+ * Once a photo is chosen, a heavily blurred copy of it fills the screen behind the
+ * see-through header, preview area, style bar and tab bar, covering the app's default
+ * gradient. Until then the gradient shows.
  */
 export function PhotoBackdrop() {
   const { photo } = usePhoto();
   if (!photo) return null;
   return (
     <Image
-      source={{ uri: photo.uri }}
+      source={{ uri: photo.backdropUri ?? photo.uri }}
       resizeMode="cover"
-      blurRadius={40}
+      fadeDuration={0}
+      // The backdrop copy is tiny, so a small radius already blurs it heavily.
+      blurRadius={photo.backdropUri ? 4 : 40}
       style={StyleSheet.absoluteFill}
       pointerEvents="none"
       accessibilityElementsHidden

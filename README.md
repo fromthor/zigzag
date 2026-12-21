@@ -5,7 +5,7 @@
 
 <div align="center">
 
-<img src="images/icon.png" width="152" />
+<img src="assets/app-icon.png" width="152" />
 <br>
 <strong><em>Zigzag</em></strong>
 

@@ -1,8 +1,8 @@
-import { createContext, type ReactNode, use, useCallback, useState } from 'react';
+import { createContext, type ReactNode, use, useCallback, useRef, useState } from 'react';
 import { Alert, Image } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 
-import { analyzeImage, type ImageAnalysis } from './color';
+import { analyzeImage, resizedCopy, type ImageAnalysis } from './color';
 import type { Photo } from './formats';
 import { useIncomingImage } from './useIncomingImage';
 
@@ -22,15 +22,28 @@ function getSize(uri: string) {
 
 /** Holds the chosen photo so every platform tab previews the same one. */
 export function PhotoProvider({ children }: { children: ReactNode }) {
-  const [photo, setPhoto] = useState<Photo | null>(null);
-  const [analysis, setAnalysis] = useState<ImageAnalysis | null>(null);
+  // The photo and its colours change in one update, so the preview, background and title
+  // all switch at the same moment instead of the colours catching up afterwards.
+  const [{ photo, analysis }, setLoaded] = useState<{ photo: Photo | null; analysis: ImageAnalysis | null }>({
+    photo: null,
+    analysis: null,
+  });
+  const latest = useRef(0);
 
   const loadPhoto = useCallback(async (uri: string) => {
+    const id = ++latest.current;
     try {
       const dims = await getSize(uri);
-      setAnalysis(null);
-      setPhoto({ uri, ...dims });
-      setAnalysis(await analyzeImage(uri));
+      // Everything the screen needs is prepared before anything changes: the colours, a
+      // screen-sized copy for the preview and a tiny one for the blurred background (a
+      // full-size photo can take seconds to decode and blur on Android).
+      const [analysis, previewUri, backdropUri] = await Promise.all([
+        analyzeImage(uri),
+        resizedCopy(uri, Math.min(dims.width, 1080)),
+        resizedCopy(uri, 64),
+      ]);
+      // Ignore a slower earlier pick that finishes after a newer one.
+      if (id === latest.current) setLoaded({ photo: { uri, ...dims, previewUri, backdropUri }, analysis });
     } catch (e) {
       console.warn(e);
       Alert.alert('Could not open that image');

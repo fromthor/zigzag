@@ -19,3 +19,12 @@ async function loadThumbnail(uri: string): Promise<Pixels> {
 export async function analyzeImage(uri: string): Promise<ImageAnalysis> {
   return analyzePixels(await loadThumbnail(uri));
 }
+
+/** Saves a copy of the image scaled to `width` pixels wide (aspect kept) and returns its uri. */
+export async function resizedCopy(uri: string, width: number): Promise<string> {
+  const context = ImageManipulator.manipulate(uri);
+  context.resize({ width });
+  const image = await context.renderAsync();
+  const result = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.9 });
+  return result.uri;
+}

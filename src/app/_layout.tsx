@@ -1,13 +1,13 @@
 import { type ComponentProps, type Ref } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { PhotoBackdrop } from '@/components/PhotoBackdrop';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { TabList, TabSlot, TabTrigger, Tabs, type TabTriggerSlotProps } from 'expo-router/ui';
 import { StatusBar } from 'expo-status-bar';
 
 import { PLATFORMS, type Platform } from '@/formats';
-import { PhotoProvider, usePhoto } from '@/PhotoContext';
+import { PhotoBackdrop } from '@/components/PhotoBackdrop';
+import { PhotoProvider } from '@/PhotoContext';
 
 /**
  * Android (and web): Expo Router tabs, one per platform, in a flat bar under a divider line.
@@ -23,14 +23,13 @@ export default function RootLayout() {
 
 function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const { photo } = usePhoto();
   return (
     <>
       <StatusBar style="dark" />
       <Tabs style={styles.root}>
         <PhotoBackdrop />
         <TabSlot />
-        <TabList style={[styles.bar, photo && styles.barClear, { paddingBottom: insets.bottom + 4 }]}>
+        <TabList style={[styles.bar, { paddingBottom: insets.bottom + 4 }]}>
           {PLATFORMS.map((p) => (
             <TabTrigger
               key={p.id}
@@ -69,16 +68,15 @@ function PlatformTab({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#d9dbe0' },
+  // The app icon's cyan-to-blue, showing through every see-through bar above it until a photo is chosen.
+  root: { flex: 1, backgroundImage: 'linear-gradient(160deg, #C4F8FF 0%, #C9E2FF 100%)' },
   bar: {
     flexDirection: 'row',
     paddingTop: 6,
     paddingHorizontal: 28,
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255,255,255,0.95)',
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#c4c6cc',
   },
-  // With a photo, the blurred photo behind shows through.
-  barClear: { backgroundColor: 'rgba(255,255,255,0.78)' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 52 },
 });

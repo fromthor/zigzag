@@ -1,8 +1,17 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { usePhoto } from '@/PhotoContext';
+import { titleColor } from '@/palette';
+
+/** Colours from the app icon's Z, used until a photo is chosen. */
+const ICON_BLUE = '#3AA8F5';
+const ICON_CYAN_GLOW = 'rgba(79, 232, 255, 0.55)';
 
 function Title() {
+  const { analysis } = usePhoto();
+  // With a photo, the title takes a bright version of the photo's most vivid colour.
+  const color = analysis ? titleColor(analysis.accent) : ICON_BLUE;
+  const glow = analysis ? `${color}66` : ICON_CYAN_GLOW;
   return (
     <Text
       accessibilityRole="header"
@@ -11,10 +20,8 @@ function Title() {
         fontWeight: '900',
         fontStyle: 'italic',
         letterSpacing: -0.5,
-        // Colours from the app icon's Z: its sky blue, slightly deepened to read on white,
-        // with the icon's cyan as a soft glow.
-        color: '#3AA8F5',
-        textShadowColor: 'rgba(79, 232, 255, 0.55)',
+        color,
+        textShadowColor: glow,
         textShadowOffset: { width: 0, height: 2 },
         textShadowRadius: 8,
       }}
@@ -26,7 +33,6 @@ function Title() {
 
 /** Native stack used by every platform tab, so each tab gets a native header. */
 export function PlatformStack() {
-  const { photo } = usePhoto();
   return (
     <Stack
       screenOptions={{
@@ -34,10 +40,10 @@ export function PlatformStack() {
         // The native title can't be italic, so the header shows this element in its title slot.
         headerTitle: () => <Title />,
         headerTitleAlign: 'center',
-        // The header floats over the screen so the blurred photo behind can show through it,
-        // under a slightly see-through white. Without a photo it stays plain white.
+        // The header floats over the screen so the app's gradient background shows through it,
+        // under a slightly see-through white.
         headerTransparent: true,
-        headerBackground: () => <View style={[StyleSheet.absoluteFill, photo ? styles.clear : styles.white]} />,
+        headerBackground: () => <View style={[StyleSheet.absoluteFill, styles.background]} />,
         headerShadowVisible: false,
         contentStyle: { backgroundColor: 'transparent' },
       }}
@@ -46,6 +52,5 @@ export function PlatformStack() {
 }
 
 const styles = StyleSheet.create({
-  white: { backgroundColor: '#fff' },
-  clear: { backgroundColor: 'rgba(255,255,255,0.82)' },
+  background: { backgroundColor: 'rgba(255,255,255,0.95)' },
 });

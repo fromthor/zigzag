@@ -102,9 +102,13 @@ export function formatById(id: string): { platform: Platform; format: FormatSpec
 }
 
 export type Photo = {
+  /** The original, used for export. */
   uri: string;
   width: number;
   height: number;
+  /** Smaller copies for on-screen use, so they appear without a slow full-size decode. */
+  previewUri?: string;
+  backdropUri?: string;
 };
 
 export type Layout = {

@@ -25,6 +25,7 @@ export function FormattedImage({ photo, layout, width, style, onLoad, ref }: Pro
         source={{ uri: photo.uri }}
         onLoad={onLoad}
         resizeMode="cover"
+        fadeDuration={0}
         style={{
           position: 'absolute',
           left: layout.x * width,
